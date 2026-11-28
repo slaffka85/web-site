@@ -190,6 +190,79 @@ sudo certbot --apache -d your_domain.com  # для Apache
 
 ---
 
+## ☁️ Шаг 4.1: Cloudflare (домен tssv85.com)
+
+Сайт отдаётся через Cloudflare, поэтому часть настроек живёт в панели Cloudflare, а не в nginx. Без них правки деплоя могут не доезжать до посетителей, а ссылки по `http://` — ломаться.
+
+### 4.1.1 SSL/TLS
+
+1. **SSL/TLS → Overview** → режим **Full (strict)**. Не `Flexible`: в этом режиме Cloudflare ходит на origin по HTTP, и origin, слушающий только 443, отвечает ошибкой 520.
+2. **SSL/TLS → Edge Certificates**:
+   - Always Use HTTPS → **On**
+   - Automatic HTTPS Rewrites → **On**
+3. Сертификат на origin продлевается certbot'ом (Шаг 4) либо используется Cloudflare Origin CA.
+
+### 4.1.2 Редирект www → apex
+
+Сейчас `https://www.tssv85.com` и `https://tssv85.com` отвечают 200 — для поисковика это две копии сайта. В `index.html` canonical указывает на apex, поэтому www нужно редиректить.
+
+**Rules → Redirect Rules → Create rule**:
+
+- When incoming requests match: `(http.host eq "www.tssv85.com")`
+- Then: **Dynamic** redirect, выражение `concat("https://tssv85.com", http.request.uri.path)`, статус **301**
+
+### 4.1.3 Ошибка 520 по http://tssv85.com
+
+Cloudflare 520 = не может достучаться до origin. Проверьте на VPS:
+
+```bash
+ss -tlnp | grep -E ':80|:443'    # nginx слушает 80-й порт?
+curl -I http://127.0.0.1         # origin отвечает локально?
+sudo ufw status                  # 80 не заблокирован фаерволом?
+sudo tail -f /var/log/nginx/error.log
+```
+
+Если 80-й закрыт или nginx его не слушает — добавьте сервер, который редиректит на https:
+
+```nginx
+server {
+    listen 80;
+    server_name tssv85.com www.tssv85.com;
+    return 301 https://tssv85.com$request_uri;
+}
+```
+
+### 4.1.4 Кэш Cloudflare
+
+Cloudflare кэширует по расширению файла, независимо от `Cache-Control` origin'а, поэтому HTML нужно вывести из кэша.
+
+**Caching → Cache Rules**:
+
+| Условие | Действие |
+| --- | --- |
+| `http.request.uri.path in {"/" "/index.html"}` | **Bypass cache** — иначе после деплоя посетители видят старую страницу |
+| `http.request.uri.path matches ".*\.(jpg\|jpeg\|png\|webp\|avif\|svg\|ico\|woff2)"` | Eligible for cache, Edge TTL 1 месяц |
+| `http.request.uri.path matches ".*\.(css\|js)"` | Eligible for cache, Edge TTL 7 дней |
+
+Версии `?v=` продолжают работать: query string входит в ключ кэша. После деплоя — **Caching → Configuration → Purge Everything** (пока HTML не переведён в bypass).
+
+**Speed → Optimization** → Rocket Loader: **Off**. Он откладывает выполнение `script.js`, из-за чего меню и анимации стартуют с задержкой, а `[data-aos]`-элементы остаются невидимыми.
+
+### 4.1.5 Проверка после настройки
+
+```bash
+curl -I https://tssv85.com/             # 200, text/html
+curl -I http://tssv85.com/              # 301 → https://
+curl -I https://www.tssv85.com/         # 301 → https://tssv85.com/
+curl -sI https://tssv85.com/robots.txt  # 200, ссылка на sitemap
+curl -s  https://tssv85.com/sitemap.xml # валидный XML
+curl -sI https://tssv85.com/og-cover.jpg | grep -i content-type  # image/jpeg
+```
+
+Карточку шаринга удобно проверять через opengraph.xyz, а кэш Telegram сбрасывать через `@WebpageBot`.
+
+---
+
 ## ✅ Шаг 5: Тестирование
 
 1. **Сделайте изменение в коде:**

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tssv85.com/sitemap.xml
