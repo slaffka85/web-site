@@ -24,12 +24,24 @@
     // МОБИЛЬНОЕ МЕНЮ
     // ===========================
 
+    // Подписи кнопки меню берём из словаря i18n (если он загрузился)
+    const menuLabel = (key, fallback) => window.i18n?.t(key) || fallback;
+
+    const syncMenuLabel = () => {
+        if (!navToggle) return;
+        const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute(
+            'aria-label',
+            isOpen ? menuLabel('nav.menuClose', 'Close menu') : menuLabel('nav.menuOpen', 'Open menu')
+        );
+    };
+
     const closeMenu = () => {
         if (!navMenu || !navToggle) return;
         navMenu.classList.remove('open');
         nav?.classList.remove('menu-open');
         navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.setAttribute('aria-label', 'Open menu');
+        syncMenuLabel();
     };
 
     const openMenu = () => {
@@ -37,8 +49,11 @@
         navMenu.classList.add('open');
         nav?.classList.add('menu-open');
         navToggle.setAttribute('aria-expanded', 'true');
-        navToggle.setAttribute('aria-label', 'Close menu');
+        syncMenuLabel();
     };
+
+    document.addEventListener('languagechange', syncMenuLabel);
+    syncMenuLabel();
 
     if (navToggle && navMenu) {
         navToggle.addEventListener('click', () => {

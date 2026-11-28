@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="tssv85 - Senior Java Developer. Passionate about extreme sports and travel.">
+    <meta name="description" content="tssv85 - Senior Java Developer. Passionate about extreme sports and travel." data-i18n-content="meta.description">
     <meta name="author" content="tssv85">
     <meta name="theme-color" content="#0a0a0a">
     <title>tssv85 | Senior Java Developer</title>
@@ -14,18 +14,18 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="tssv85">
     <meta property="og:url" content="https://tssv85.com/">
-    <meta property="og:title" content="tssv85 — Senior Java Developer">
-    <meta property="og:description" content="Senior Java Developer crafting robust enterprise solutions by day, chasing waves and powder by weekend.">
+    <meta property="og:title" content="tssv85 — Senior Java Developer" data-i18n-content="meta.ogTitle">
+    <meta property="og:description" content="Senior Java Developer crafting robust enterprise solutions by day, chasing waves and powder by weekend." data-i18n-content="meta.ogDescription">
     <meta property="og:image" content="https://tssv85.com/og-cover.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Mountain peaks at sunset">
+    <meta property="og:image:alt" content="Mountain peaks at sunset" data-i18n-content="meta.ogImageAlt">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="tssv85 — Senior Java Developer">
-    <meta name="twitter:description" content="Senior Java Developer crafting robust enterprise solutions by day, chasing waves and powder by weekend.">
+    <meta name="twitter:title" content="tssv85 — Senior Java Developer" data-i18n-content="meta.ogTitle">
+    <meta name="twitter:description" content="Senior Java Developer crafting robust enterprise solutions by day, chasing waves and powder by weekend." data-i18n-content="meta.ogDescription">
     <meta name="twitter:image" content="https://tssv85.com/og-cover.jpg">
-    <meta name="twitter:image:alt" content="Mountain peaks at sunset">
+    <meta name="twitter:image:alt" content="Mountain peaks at sunset" data-i18n-content="meta.ogImageAlt">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Cache-busting: поднимайте ?v= при правках css/js -->
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=7">
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
@@ -45,26 +45,33 @@
 </head>
 
 <body>
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link" data-i18n="skip">Skip to content</a>
 
     <!-- Navigation -->
     <nav class="nav" id="nav" aria-label="Main navigation">
         <div class="nav-container">
             <a href="#home" class="nav-logo">tssv85</a>
-            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"
-                aria-controls="nav-menu">
-                <span class="nav-toggle-bar"></span>
-                <span class="nav-toggle-bar"></span>
-                <span class="nav-toggle-bar"></span>
-            </button>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#hobbies" class="nav-link">Hobbies</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
+            <div class="nav-actions">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+                    <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
+                    <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#hobbies" class="nav-link" data-i18n="nav.hobbies">Hobbies</a></li>
+                    <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="nav.language">
+                    <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
+                    <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+                    <button type="button" class="lang-btn" data-lang="it" lang="it" aria-pressed="false">IT</button>
+                </div>
+                <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="nav-menu">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -75,15 +82,15 @@
         <div class="hero-content">
             <div class="hero-text fade-in">
                 <h1 class="hero-title">
-                    <span class="hero-greeting">Hello, I'm</span>
+                    <span class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</span>
                     <span class="hero-name">tssv85</span>
                 </h1>
-                <p class="hero-subtitle">Senior Java Developer</p>
-                <p class="hero-description">Crafting robust enterprise solutions by day,<br>chasing waves and powder by
-                    weekend.</p>
+                <p class="hero-subtitle" data-i18n="hero.role">Senior Java Developer</p>
+                <p class="hero-description"><span data-i18n="hero.desc1">Crafting robust enterprise solutions by
+                        day,</span><br><span data-i18n="hero.desc2">chasing waves and powder by weekend.</span></p>
                 <div class="hero-cta">
-                    <a href="#about" class="btn btn-primary">Learn More</a>
-                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    <a href="#about" class="btn btn-primary" data-i18n="hero.learnMore">Learn More</a>
+                    <a href="#contact" class="btn btn-secondary" data-i18n="hero.getInTouch">Get in Touch</a>
                 </div>
             </div>
         </div>
@@ -95,17 +102,17 @@
     <!-- About Section -->
     <section class="section about" id="about">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">About Me</h2>
+            <h2 class="section-title" data-aos="fade-up" data-i18n="about.title">About Me</h2>
             <div class="about-content" data-aos="fade-up" data-aos-delay="100">
                 <div class="about-text">
-                    <p>As a <strong>Senior Java Developer</strong>, I specialize in building scalable, high-performance
-                        enterprise applications. With years of experience in the Java ecosystem, I bring technical
-                        excellence and architectural insight to every project.</p>
-                    <p>Beyond code, I'm driven by a passion for adventure. Whether I'm riding waves on my surfboard or
-                        carving through fresh snow on a mountain, I embrace challenges and push boundaries—in both my
-                        professional and personal life.</p>
-                    <p>I believe in clean code, continuous learning, and the thrill of solving complex problems. My
-                        approach combines technical precision with creative problem-solving.</p>
+                    <p data-i18n-html="about.p1">As a <strong>Senior Java Developer</strong>, I specialize in building
+                        scalable, high-performance enterprise applications. With years of experience in the Java
+                        ecosystem, I bring technical excellence and architectural insight to every project.</p>
+                    <p data-i18n-html="about.p2">Beyond code, I'm driven by a passion for adventure. Whether I'm riding
+                        waves on my surfboard or carving through fresh snow on a mountain, I embrace challenges and push
+                        boundaries—in both my professional and personal life.</p>
+                    <p data-i18n-html="about.p3">I believe in clean code, continuous learning, and the thrill of solving
+                        complex problems. My approach combines technical precision with creative problem-solving.</p>
                 </div>
             </div>
         </div>
@@ -114,7 +121,7 @@
     <!-- Skills Section -->
     <section class="section skills" id="skills">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Technical Expertise</h2>
+            <h2 class="section-title" data-aos="fade-up" data-i18n="skills.title">Technical Expertise</h2>
             <div class="skills-grid">
                 <div class="skill-card" data-aos="fade-up" data-aos-delay="0">
                     <div class="skill-icon">
@@ -123,8 +130,8 @@
                             <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
                         </svg>
                     </div>
-                    <h3>Core Java</h3>
-                    <p>Advanced Java development, multithreading, concurrent programming, and JVM optimization</p>
+                    <h3 data-i18n="skills.core.title">Core Java</h3>
+                    <p data-i18n="skills.core.text">Advanced Java development, multithreading, concurrent programming, and JVM optimization</p>
                 </div>
 
                 <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
@@ -135,8 +142,8 @@
                             <line x1="15" y1="9" x2="9" y2="15" />
                         </svg>
                     </div>
-                    <h3>Spring Framework</h3>
-                    <p>Spring Boot, Spring Security, microservices architecture</p>
+                    <h3 data-i18n="skills.spring.title">Spring Framework</h3>
+                    <p data-i18n="skills.spring.text">Spring Boot, Spring Security, microservices architecture</p>
                 </div>
 
                 <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
@@ -146,8 +153,8 @@
                             <path d="M12 6v6l4 2" />
                         </svg>
                     </div>
-                    <h3>Database Systems</h3>
-                    <p>PostgreSQL, MySQL, MongoDB, Redis, database design and optimization</p>
+                    <h3 data-i18n="skills.db.title">Database Systems</h3>
+                    <p data-i18n="skills.db.text">PostgreSQL, MySQL, MongoDB, Redis, database design and optimization</p>
                 </div>
 
                 <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
@@ -157,8 +164,8 @@
                             <polyline points="8 6 2 12 8 18" />
                         </svg>
                     </div>
-                    <h3>DevOps & Cloud</h3>
-                    <p>Docker, Jenkins, AWS, CI/CD pipelines</p>
+                    <h3 data-i18n="skills.devops.title">DevOps &amp; Cloud</h3>
+                    <p data-i18n="skills.devops.text">Docker, Jenkins, AWS, CI/CD pipelines</p>
                 </div>
 
                 <div class="skill-card" data-aos="fade-up" data-aos-delay="400">
@@ -168,8 +175,8 @@
                                 d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                         </svg>
                     </div>
-                    <h3>Architecture</h3>
-                    <p>Microservices, Domain-Driven Design, RESTful APIs, system design</p>
+                    <h3 data-i18n="skills.architecture.title">Architecture</h3>
+                    <p data-i18n="skills.architecture.text">Microservices, Domain-Driven Design, RESTful APIs, system design</p>
                 </div>
 
                 <div class="skill-card" data-aos="fade-up" data-aos-delay="500">
@@ -179,8 +186,8 @@
                             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                         </svg>
                     </div>
-                    <h3>Quality & Testing</h3>
-                    <p>JUnit, Mockito, integration testing, test-driven development</p>
+                    <h3 data-i18n="skills.quality.title">Quality &amp; Testing</h3>
+                    <p data-i18n="skills.quality.text">JUnit, Mockito, integration testing, test-driven development</p>
                 </div>
             </div>
         </div>
@@ -189,26 +196,23 @@
     <!-- Projects Section -->
     <section class="section projects" id="projects">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Projects</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="50">Side projects where I own the whole
-                stack — from schema and API to the interface</p>
+            <h2 class="section-title" data-aos="fade-up" data-i18n="projects.title">Projects</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="50" data-i18n="projects.subtitle">Side projects where I own the whole stack — from schema and API to the interface</p>
 
             <article class="project-card" data-aos="fade-up" data-aos-delay="100">
                 <a class="project-media" href="https://ababawa.tssv85.com/" target="_blank" rel="noopener noreferrer"
-                    aria-label="Open the abavava live demo">
+                    aria-label="Open the Ababawa live demo" data-i18n-aria-label="projects.openDemo">
                     <picture>
-                        <source type="image/webp" srcset="abavava-800.webp 800w, abavava-1200.webp 1200w"
+                        <source type="image/webp" srcset="ababawa-800.webp 800w, ababawa-1200.webp 1200w"
                             sizes="(max-width: 900px) 100vw, 520px">
-                        <img src="abavava-preview.jpg" alt="abavava messenger sign-in screen" width="1200"
+                        <img src="ababawa-preview.jpg" alt="ababawa messenger sign-in screen" data-i18n-alt="projects.previewAlt" width="1200"
                             height="1200" loading="lazy" decoding="async">
                     </picture>
                 </a>
                 <div class="project-body">
-                    <p class="project-eyebrow">Full-stack · In production</p>
-                    <h3 class="project-title">abavava — messenger &amp; video calls</h3>
-                    <p class="project-description">One-to-one and group chats with presence, typing indicators and
-                        WebRTC calls. A single REST/WebSocket contract is served by the Java backend, the React web
-                        client and a native Android app — with JWT auth, rate limiting and FCM push.</p>
+                    <p class="project-eyebrow" data-i18n="projects.eyebrow">Full-stack · In production</p>
+                    <h3 class="project-title" data-i18n="projects.name">Ababawa — Java — messenger &amp; video calls</h3>
+                    <p class="project-description" data-i18n="projects.description">One-to-one and group chats with presence, typing indicators and WebRTC calls. A single REST/WebSocket contract is served by the Java backend, the React web client and a native Android app — with JWT auth, rate limiting and FCM push.</p>
                     <ul class="project-tags">
                         <li>Java 26</li>
                         <li>Spring Boot</li>
@@ -219,9 +223,9 @@
                     </ul>
                     <div class="project-links">
                         <a class="btn btn-primary btn-sm" href="https://ababawa.tssv85.com/" target="_blank"
-                            rel="noopener noreferrer">Live demo</a>
+                            rel="noopener noreferrer" data-i18n="projects.live">Live demo</a>
                         <a class="btn btn-secondary btn-sm" href="https://github.com/slaffka85/ababawa" target="_blank"
-                            rel="noopener noreferrer">Source on GitHub</a>
+                            rel="noopener noreferrer" data-i18n="projects.source">Source on GitHub</a>
                     </div>
                 </div>
             </article>
@@ -231,9 +235,9 @@
     <!-- Hobbies Section -->
     <section class="section hobbies" id="hobbies">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Beyond Code</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="50">When I'm not building software, I'm
-                seeking adventure</p>
+            <h2 class="section-title" data-aos="fade-up" data-i18n="hobbies.title">Beyond Code</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="50" data-i18n="hobbies.subtitle">When I'm
+                not building software, I'm seeking adventure</p>
 
             <div class="hobbies-grid">
                 <div class="hobby-card" data-aos="fade-up" data-aos-delay="100">
@@ -242,12 +246,12 @@
                             <source type="image/webp"
                                 srcset="surfing-640.webp 640w, surfing-1024.webp 1024w"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px">
-                            <img src="surfing.jpg" alt="Surfer riding a wave" width="1024" height="1024"
+                            <img src="surfing.jpg" alt="Surfer riding a wave" data-i18n-alt="hobbies.surfing.alt" width="1024" height="1024"
                                 loading="lazy" decoding="async">
                         </picture>
                         <div class="hobby-overlay">
-                            <h3>Surfing</h3>
-                            <p>Riding the waves, embracing the ocean's power</p>
+                            <h3 data-i18n="hobbies.surfing.title">Surfing</h3>
+                            <p data-i18n="hobbies.surfing.text">Riding the waves, embracing the ocean's power</p>
                         </div>
                     </div>
                 </div>
@@ -258,12 +262,12 @@
                             <source type="image/webp"
                                 srcset="snowboarding-640.webp 640w, snowboarding-1024.webp 1024w"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px">
-                            <img src="snowboarding.jpg" alt="Snowboarder carving through powder" width="1024"
+                            <img src="snowboarding.jpg" alt="Snowboarder carving through powder" data-i18n-alt="hobbies.snowboarding.alt" width="1024"
                                 height="1024" loading="lazy" decoding="async">
                         </picture>
                         <div class="hobby-overlay">
-                            <h3>Snowboarding</h3>
-                            <p>Carving through powder on mountain peaks</p>
+                            <h3 data-i18n="hobbies.snowboarding.title">Snowboarding</h3>
+                            <p data-i18n="hobbies.snowboarding.text">Carving through powder on mountain peaks</p>
                         </div>
                     </div>
                 </div>
@@ -273,12 +277,12 @@
                         <picture>
                             <source type="image/webp" srcset="travel-640.webp 640w, travel-1024.webp 1024w"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px">
-                            <img src="travel.jpg" alt="Mountain landscape at sunset" width="1024" height="1024"
+                            <img src="travel.jpg" alt="Mountain landscape at sunset" data-i18n-alt="hobbies.travel.alt" width="1024" height="1024"
                                 loading="lazy" decoding="async">
                         </picture>
                         <div class="hobby-overlay">
-                            <h3>Travel</h3>
-                            <p>Exploring new cultures and breathtaking landscapes</p>
+                            <h3 data-i18n="hobbies.travel.title">Travel</h3>
+                            <p data-i18n="hobbies.travel.text">Exploring new cultures and breathtaking landscapes</p>
                         </div>
                     </div>
                 </div>
@@ -289,9 +293,9 @@
     <!-- Contact Section -->
     <section class="section contact" id="contact">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Let's Connect</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="50">Whether it's about a project,
-                collaboration, or just to chat about Java and extreme sports</p>
+            <h2 class="section-title" data-aos="fade-up" data-i18n="contact.title">Let's Connect</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="50" data-i18n="contact.subtitle">Whether
+                it's about a project, collaboration, or just to chat about Java and extreme sports</p>
 
             <div class="contact-content">
                 <div class="contact-links">
@@ -353,11 +357,12 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; <span id="year">2026</span> tssv85. Built with passion and precision.</p>
+            <p>&copy; <span id="year">2026</span> tssv85. <span data-i18n="footer">Built with passion and precision.</span></p>
         </div>
     </footer>
 
-    <script src="script.js?v=5"></script>
+    <script src="i18n.js?v=1"></script>
+    <script src="script.js?v=6"></script>
 </body>
 
 </html>
