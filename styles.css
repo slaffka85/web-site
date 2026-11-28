@@ -57,6 +57,38 @@ body {
     overflow-x: hidden;
 }
 
+img,
+picture {
+    display: block;
+    max-width: 100%;
+}
+
+/* Невидимая ссылка «к содержимому» — для клавиатуры и скринридеров */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 2000;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-dark);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: var(--font-weight-semibold);
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus-visible {
+    top: 0.75rem;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 /* ===========================
    NAVIGATION
    =========================== */
@@ -90,6 +122,49 @@ body {
     font-size: 1.5rem;
     font-weight: var(--font-weight-bold);
     letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    text-decoration: none;
+}
+
+/* Гамбургер: показывается только на мобильных */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.nav-toggle:hover {
+    border-color: var(--color-text-secondary);
+}
+
+.nav-toggle-bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: var(--color-text-primary);
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
 }
 
 .nav-menu {
@@ -123,6 +198,14 @@ body {
 }
 
 .nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link.active {
+    color: var(--color-text-primary);
+}
+
+.nav-link.active::after {
     width: 100%;
 }
 
@@ -299,6 +382,11 @@ body {
     position: relative;
 }
 
+/* Отступ при переходе по якорю: иначе заголовок уезжает под фиксированную навигацию */
+section[id] {
+    scroll-margin-top: 96px;
+}
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -432,11 +520,16 @@ body {
     overflow: hidden;
     border-radius: var(--radius-lg);
     aspect-ratio: 4/3;
-    cursor: pointer;
 }
 
 .hobby-image {
     position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hobby-image picture {
+    display: block;
     width: 100%;
     height: 100%;
 }
@@ -478,7 +571,7 @@ body {
 
 .hobby-overlay p {
     font-size: 1rem;
-    color: var(--color-text-secondary);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 /* ===========================
@@ -492,14 +585,14 @@ body {
 .contact-links {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1rem;
 }
 
 .contact-link {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: 1.5rem 2rem;
+    padding: 1.25rem 1.75rem;
     background-color: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -515,14 +608,16 @@ body {
 }
 
 .contact-link span {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: var(--font-weight-medium);
+    overflow-wrap: anywhere;
 }
 
 .contact-link:hover {
     background-color: var(--color-bg-card-hover);
     border-color: var(--color-text-primary);
-    transform: translateX(10px);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 /* ===========================
@@ -582,28 +677,85 @@ body {
     .nav-menu {
         gap: 1.5rem;
     }
-    
-    .nav-link {
-        font-size: 0.85rem;
-    }
-    
+
     .hero-cta {
         flex-direction: column;
         align-items: center;
     }
-    
+
     .btn {
         width: 100%;
         max-width: 300px;
     }
-    
+
     .section {
         padding: var(--spacing-lg) 1.5rem;
     }
-    
+
     .skills-grid,
     .hobbies-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Мобильное меню: вместо скрытия навигации — выпадающая панель */
+@media (max-width: 640px) {
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .nav.menu-open {
+        background-color: var(--color-bg-dark);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 1.5rem 1.25rem;
+        background-color: var(--color-bg-dark);
+        border-bottom: 1px solid var(--color-border);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        pointer-events: none;
+        transition: opacity var(--transition-fast), transform var(--transition-fast),
+            visibility var(--transition-fast);
+    }
+
+    .nav-menu.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .nav-menu li {
+        width: 100%;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 0.9rem 0;
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-menu li:last-child .nav-link {
+        border-bottom: none;
+    }
+
+    section[id] {
+        scroll-margin-top: 80px;
     }
 }
 
@@ -611,17 +763,40 @@ body {
     .nav-container {
         padding: 1rem 1.5rem;
     }
-    
-    .nav-menu {
-        display: none;
-    }
-    
+
     .hero-greeting {
         font-size: 0.9rem;
     }
-    
+
     .skill-card,
     .contact-link {
-        padding: 1.5rem;
+        padding: 1.25rem;
+    }
+}
+
+/* ===========================
+   PREFERS-REDUCED-MOTION
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .hero-background::before {
+        animation: none;
+    }
+
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
     }
 }

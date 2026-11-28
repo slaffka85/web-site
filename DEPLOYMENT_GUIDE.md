@@ -105,11 +105,24 @@ server {
     location / {
         try_files $uri $uri/ =404;
     }
-    
-    # Кэширование статических файлов
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js)$ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
+
+    # HTML не кэшируем надолго, иначе правки не долетают до посетителей
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    # CSS/JS версионируются в index.html через ?v=N (см. ссылки на styles.css и script.js).
+    # При правке файла поднимайте ?v= в index.html, иначе годовалый immutable-кэш
+    # продолжит отдавать браузеру старую версию.
+    location ~* \.(css|js)$ {
+        expires 7d;
+        add_header Cache-Control "public";
+    }
+
+    # Картинки и шрифты не меняются — их можно кэшировать долго
+    location ~* \.(jpg|jpeg|png|webp|avif|svg|ico|woff2?)$ {
+        expires 30d;
+        add_header Cache-Control "public";
     }
 }
 ```
