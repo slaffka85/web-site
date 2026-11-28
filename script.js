@@ -1,156 +1,198 @@
 // ===========================
-// SMOOTH SCROLL & NAVIGATION
+// tssv85 — script.js
+// ===========================
+// Один rAF-обработчик скролла, доступное мобильное меню,
+// поддержка prefers-reduced-motion. Без тяжёлых анимаций favicon.
 // ===========================
 
-// Navigation scroll effect
-const nav = document.getElementById('nav');
-let lastScroll = 0;
+(() => {
+    'use strict';
 
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(pointer: fine)');
+    const desktopQuery = window.matchMedia('(min-width: 641px)');
 
-    if (currentScroll > 100) {
-        nav.classList.add('scrolled');
-    } else {
-        nav.classList.remove('scrolled');
-    }
-
-    lastScroll = currentScroll;
-});
-
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-
-        if (target) {
-            const offsetTop = target.offsetTop - 80;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-// ===========================
-// ANIMATE ON SCROLL (AOS)
-// ===========================
-
-const observerOptions = {
-    threshold: 0.2,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('aos-animate');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-// Observe all elements with data-aos attribute
-document.addEventListener('DOMContentLoaded', () => {
-    const animatedElements = document.querySelectorAll('[data-aos]');
-    animatedElements.forEach(el => {
-        observer.observe(el);
-
-        // Add delay if specified
-        const delay = el.getAttribute('data-aos-delay');
-        if (delay) {
-            el.style.transitionDelay = `${delay}ms`;
-        }
-    });
-});
-
-// ===========================
-// PARALLAX EFFECTS
-// ===========================
-
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
+    const nav = document.getElementById('nav');
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    const hero = document.getElementById('home');
     const heroBackground = document.querySelector('.hero-background');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = Array.from(document.querySelectorAll('section[id]'));
 
-    if (heroBackground) {
-        heroBackground.style.transform = `translateY(${scrolled * 0.5}px)`;
+    // ===========================
+    // МОБИЛЬНОЕ МЕНЮ
+    // ===========================
+
+    const closeMenu = () => {
+        if (!navMenu || !navToggle) return;
+        navMenu.classList.remove('open');
+        nav?.classList.remove('menu-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Open menu');
+    };
+
+    const openMenu = () => {
+        if (!navMenu || !navToggle) return;
+        navMenu.classList.add('open');
+        nav?.classList.add('menu-open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        navToggle.setAttribute('aria-label', 'Close menu');
+    };
+
+    if (navToggle && navMenu) {
+        navToggle.addEventListener('click', () => {
+            const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+
+        // Навигация по якорям закрывает панель
+        navLinks.forEach((link) => link.addEventListener('click', closeMenu));
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeMenu();
+        });
+
+        // Клик вне навигации закрывает панель
+        document.addEventListener('click', (event) => {
+            if (!navMenu.classList.contains('open')) return;
+            if (nav?.contains(event.target)) return;
+            closeMenu();
+        });
+
+        // Переход на десктопную ширину
+        desktopQuery.addEventListener('change', (event) => {
+            if (event.matches) closeMenu();
+        });
     }
-});
 
-// ===========================
-// ACTIVE NAVIGATION LINK
-// ===========================
+    // ===========================
+    // СКРОЛЛ: ОДИН rAF-ОБРАБОТЧИК
+    // ===========================
 
-const sections = document.querySelectorAll('section[id]');
+    let ticking = false;
 
-function highlightNavigation() {
-    const scrollY = window.pageYOffset;
+    const setActiveLink = () => {
+        if (!navLinks.length) return;
 
-    sections.forEach(section => {
-        const sectionHeight = section.offsetHeight;
-        const sectionTop = section.offsetTop - 150;
-        const sectionId = section.getAttribute('id');
+        const viewportOffset = 120;
+        let currentId = sections[0]?.id ?? null;
 
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${sectionId}`) {
-                    link.classList.add('active');
-                }
-            });
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top - viewportOffset <= 0) {
+                currentId = section.id;
+            }
         }
+
+        // В самом низу страницы активен последний пункт
+        const atBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 2;
+        if (atBottom && sections.length) {
+            currentId = sections[sections.length - 1].id;
+        }
+
+        navLinks.forEach((link) => {
+            const isActive = link.getAttribute('href') === `#${currentId}`;
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'true');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    };
+
+    const updateParallax = () => {
+        if (!heroBackground || !hero || reduceMotion.matches) return;
+
+        const y = window.scrollY;
+        // За пределами первого экрана эффект не виден — не трогаем DOM
+        if (y > hero.offsetHeight) return;
+
+        heroBackground.style.transform = `translateY(${y * 0.5}px)`;
+    };
+
+    const onScrollFrame = () => {
+        ticking = false;
+
+        if (nav) {
+            nav.classList.toggle('scrolled', window.scrollY > 100);
+        }
+
+        setActiveLink();
+        updateParallax();
+    };
+
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(onScrollFrame);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+
+    // ===========================
+    // ПОЯВЛЕНИЕ СЕКЦИЙ (AOS)
+    // ===========================
+
+    const revealAll = () => {
+        document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('aos-animate'));
+    };
+
+    const initReveal = () => {
+        const elements = Array.from(document.querySelectorAll('[data-aos]'));
+        if (!elements.length) return;
+
+        if (!('IntersectionObserver' in window) || reduceMotion.matches) {
+            revealAll();
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('aos-animate');
+                    observer.unobserve(entry.target);
+                });
+            },
+            { threshold: 0.15, rootMargin: '0px 0px -80px 0px' }
+        );
+
+        elements.forEach((el) => {
+            const delay = el.getAttribute('data-aos-delay');
+            if (delay) {
+                el.style.transitionDelay = `${delay}ms`;
+            }
+            observer.observe(el);
+        });
+    };
+
+    reduceMotion.addEventListener('change', (event) => {
+        if (event.matches) revealAll();
     });
-}
 
-window.addEventListener('scroll', highlightNavigation);
+    // ===========================
+    // КУРСОРНЫЙ ТРЕЙЛ (только desktop, с остановкой в простое)
+    // ===========================
 
-// ===========================
-// HERO TYPING EFFECT (Optional)
-// ===========================
+    const initCursorTrail = () => {
+        if (!finePointer.matches || reduceMotion.matches || window.innerWidth <= 1024) return;
 
-function initTypingEffect() {
-    const heroSubtitle = document.querySelector('.hero-subtitle');
-    if (!heroSubtitle) return;
+        const dots = [];
+        const mouse = { x: 0, y: 0 };
+        let rafId = null;
+        let idleTimer = null;
+        let active = false;
 
-    const text = heroSubtitle.textContent;
-    heroSubtitle.textContent = '';
-    heroSubtitle.style.opacity = '1';
-
-    let index = 0;
-
-    function type() {
-        if (index < text.length) {
-            heroSubtitle.textContent += text.charAt(index);
-            index++;
-            setTimeout(type, 100);
-        }
-    }
-
-    // Start typing after a short delay
-    setTimeout(type, 500);
-}
-
-// Uncomment to enable typing effect
-// window.addEventListener('load', initTypingEffect);
-
-// ===========================
-// CURSOR TRAIL EFFECT (Premium)
-// ===========================
-
-class CursorTrail {
-    constructor() {
-        this.dots = [];
-        this.mouse = { x: 0, y: 0 };
-        this.init();
-    }
-
-    init() {
-        // Create cursor dots
         for (let i = 0; i < 3; i++) {
             const dot = document.createElement('div');
             dot.className = 'cursor-dot';
+            dot.setAttribute('aria-hidden', 'true');
             dot.style.cssText = `
                 position: fixed;
                 width: 8px;
@@ -159,146 +201,83 @@ class CursorTrail {
                 border-radius: 50%;
                 pointer-events: none;
                 z-index: 9999;
-                transition: opacity 0.3s;
                 opacity: 0;
             `;
             document.body.appendChild(dot);
-            this.dots.push({
-                element: dot,
-                x: 0,
-                y: 0
-            });
+            dots.push({ element: dot, x: 0, y: 0 });
         }
 
-        // Track mouse movement
-        document.addEventListener('mousemove', (e) => {
-            this.mouse.x = e.clientX;
-            this.mouse.y = e.clientY;
-            this.dots.forEach(dot => dot.element.style.opacity = '1');
-        });
-
-        document.addEventListener('mouseleave', () => {
-            this.dots.forEach(dot => dot.element.style.opacity = '0');
-        });
-
-        // Animate dots
-        this.animate();
-    }
-
-    animate() {
-        let x = this.mouse.x;
-        let y = this.mouse.y;
-
-        this.dots.forEach((dot, index) => {
-            dot.x += (x - dot.x) * (0.3 - index * 0.05);
-            dot.y += (y - dot.y) * (0.3 - index * 0.05);
-
-            dot.element.style.left = dot.x + 'px';
-            dot.element.style.top = dot.y + 'px';
-
-            x = dot.x;
-            y = dot.y;
-        });
-
-        requestAnimationFrame(() => this.animate());
-    }
-}
-
-// Initialize cursor trail on desktop only
-if (window.innerWidth > 1024) {
-    new CursorTrail();
-}
-
-// ===========================
-// SMOOTH REVEAL ON LOAD
-// ===========================
-
-window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
-
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 100);
-});
-
-// ===========================
-// UTILITY: Debounce Function
-// ===========================
-
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
+        const stop = () => {
+            active = false;
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
         };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
+
+        const tick = () => {
+            let x = mouse.x;
+            let y = mouse.y;
+
+            dots.forEach((dot, index) => {
+                dot.x += (x - dot.x) * (0.3 - index * 0.05);
+                dot.y += (y - dot.y) * (0.3 - index * 0.05);
+                dot.element.style.left = `${dot.x}px`;
+                dot.element.style.top = `${dot.y}px`;
+                x = dot.x;
+                y = dot.y;
+            });
+
+            rafId = requestAnimationFrame(tick);
+        };
+
+        const start = () => {
+            if (active) return;
+            active = true;
+            rafId = requestAnimationFrame(tick);
+        };
+
+        const onMouseMove = (event) => {
+            mouse.x = event.clientX;
+            mouse.y = event.clientY;
+
+            dots.forEach((dot, index) => {
+                // Первый кадр — сразу у курсора, без «улёта» из угла экрана
+                if (dot.x === 0 && dot.y === 0) {
+                    dot.x = mouse.x;
+                    dot.y = mouse.y;
+                }
+                dot.element.style.opacity = `${1 - index * 0.15}`;
+            });
+
+            start();
+
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(stop, 700);
+        };
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseleave', () => dots.forEach((dot) => (dot.element.style.opacity = '0')));
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stop();
+        });
     };
-}
 
-// Performance optimization for scroll events
-const debouncedScroll = debounce(() => {
-    highlightNavigation();
-}, 10);
+    // ===========================
+    // ГОД В ФУТЕРЕ
+    // ===========================
 
-// ===========================
-// FAVICON SHIMMER EFFECT
-// ===========================
-
-class FaviconAnimator {
-    constructor(svgUrl) {
-        this.svgUrl = svgUrl;
-        this.canvas = document.createElement('canvas');
-        this.canvas.width = 32;
-        this.canvas.height = 32;
-        this.ctx = this.canvas.getContext('2d');
-        this.img = new Image();
-        this.link = document.querySelector("link[rel*='icon']");
-        this.angle = 0;
-
-        if (!this.link) {
-            this.link = document.createElement('link');
-            this.link.rel = 'icon';
-            document.head.appendChild(this.link);
-        }
-
-        this.img.onload = () => this.animate();
-        this.img.src = svgUrl;
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
     }
 
-    animate() {
-        this.ctx.clearRect(0, 0, 32, 32);
+    // ===========================
+    // ИНИЦИАЛИЗАЦИЯ
+    // ===========================
 
-        // Draw the base SVG
-        this.ctx.drawImage(this.img, 0, 0, 32, 32);
-
-        // Create shimmering highlight
-        this.ctx.globalCompositeOperation = 'source-atop';
-        const gradient = this.ctx.createLinearGradient(
-            -32 + (this.angle % 128), 0,
-            0 + (this.angle % 128), 32
-        );
-
-        gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
-        gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.4)');
-        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-        this.ctx.fillStyle = gradient;
-        this.ctx.fillRect(0, 0, 32, 32);
-
-        // Update favicon
-        this.link.href = this.canvas.toDataURL('image/png');
-
-        this.angle += 2;
-        requestAnimationFrame(() => this.animate());
-    }
-}
-
-// Initialize favicon shimmer
-document.addEventListener('DOMContentLoaded', () => {
-    new FaviconAnimator('favicon.svg?v=4');
-});
-
-window.addEventListener('scroll', debouncedScroll);
+    initReveal();
+    initCursorTrail();
+    setActiveLink();
+    onScroll();
+})();
