@@ -33,7 +33,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 
     <!-- Cache-busting: поднимайте ?v= при правках css/js -->
-    <link rel="stylesheet" href="styles.css?v=12">
+    <link rel="stylesheet" href="styles.css?v=20">
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
@@ -243,6 +243,9 @@
             </header>
 
             <article class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <!-- Мягкий блик за курсором и облако частиц поверх картинки -->
+                <div class="particle-glow" data-glow aria-hidden="true"></div>
+                <canvas class="particle-field" data-particles aria-hidden="true"></canvas>
                 <a class="project-media" href="https://ababawa.tssv85.com/" target="_blank" rel="noopener noreferrer"
                     aria-label="Open the Ababawa live demo" data-i18n-aria-label="projects.openDemo">
                     <picture>
@@ -347,11 +350,14 @@
             </header>
 
             <div class="contact-layout">
-                <a href="mailto:tssv85@gmail.com" class="contact-primary" data-aos="fade-up">
-                    <span class="kicker" data-i18n="contact.emailLabel">Email</span>
-                    <span class="contact-primary-address">tssv85@gmail.com</span>
-                    <span class="contact-primary-hint" data-i18n="contact.emailHint">The direct way to reach me</span>
-                </a>
+                <!-- data-aos на обёртке: его transform не конфликтует с hover-подъёмом карточки -->
+                <div class="contact-primary-wrap" data-aos="fade-up">
+                    <a href="mailto:tssv85@gmail.com" class="contact-primary">
+                        <span class="kicker" data-i18n="contact.emailLabel">Email</span>
+                        <span class="contact-primary-address">tssv85@gmail.com</span>
+                        <span class="contact-primary-hint" data-i18n="contact.emailHint">The direct way to reach me</span>
+                    </a>
+                </div>
                 <div class="contact-links" data-aos="fade-up" data-aos-delay="80">
                     <p class="kicker" data-i18n="contact.elsewhere">Elsewhere</p>
                 <a href="https://github.com/slaffka85" class="contact-link" target="_blank" rel="noopener noreferrer">
@@ -411,7 +417,8 @@
     </footer>
 
     <script src="i18n.js?v=2"></script>
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=12"></script>
+    <script src="particles.js?v=5"></script>
 
 
 </body>

@@ -285,6 +285,44 @@ button:focus-visible {
     z-index: 0;
 }
 
+/* Мягкий блик за курсором. Позиция задаётся transform'ом (см. script.js):
+   ни transition, ни перерисовки градиента — поэтому он не отстаёт от мыши. */
+.particle-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30%;
+    height: 60%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        closest-side,
+        rgba(255, 255, 255, 0.18),
+        rgba(255, 255, 255, 0.06) 45%,
+        transparent 82%
+    );
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+    pointer-events: none;
+    will-change: transform;
+    z-index: 2;
+}
+
+.particle-glow.is-on {
+    opacity: 1;
+}
+
+/* Облако частиц: canvas заполняет свой блок, рисует particles.js.
+   Лежит выше картинки (у .project-media z-index 1), но ниже текста. */
+.particle-field {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
 .hero-layout {
     position: relative;
     z-index: 1;
@@ -454,6 +492,12 @@ button:focus-visible {
     50% {
         opacity: 1;
         transform: scaleY(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .particle-glow {
+        transition: none;
     }
 }
 
@@ -650,6 +694,9 @@ section[id] {
 }
 
 .project-card {
+    position: relative;
+    /* Свой контекст наложения: canvas частиц не «убегает» выше соседних блоков */
+    isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     margin: 0;
@@ -668,6 +715,7 @@ section[id] {
 .project-media {
     display: block;
     position: relative;
+    z-index: 1;
     overflow: hidden;
     aspect-ratio: 5 / 4;
     background-color: var(--color-bg-darker);
@@ -688,6 +736,8 @@ section[id] {
 }
 
 .project-body {
+    position: relative;
+    z-index: 4;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -853,11 +903,19 @@ section[id] {
     align-items: stretch;
 }
 
+/* data-aos висит на обёртке: иначе [data-aos="fade-up"].aos-animate
+   { transform: translateY(0) } перебивает hover-подъём самой карточки
+   (та же специфичность, но правило ниже по файлу) */
+.contact-primary-wrap {
+    display: grid;
+}
+
 .contact-primary {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-end;
+    /* Лейбл — к верху карточки, адрес и подсказка — к низу */
+    justify-content: flex-start;
     gap: 0.85rem;
     min-height: 100%;
     padding: 2rem;
@@ -881,6 +939,8 @@ section[id] {
 }
 
 .contact-primary-address {
+    /* auto-margin прижимает адрес (и подсказку за ним) к низу карточки */
+    margin-top: auto;
     font-family: var(--font-display);
     font-size: clamp(1.7rem, 3vw, 2.5rem);
     font-weight: 600;
