@@ -286,13 +286,14 @@ button:focus-visible {
 }
 
 /* Мягкий блик за курсором. Позиция задаётся transform'ом (см. script.js):
-   ни transition, ни перерисовки градиента — поэтому он не отстаёт от мыши. */
+   ни transition, ни перерисовки градиента — поэтому он не отстаёт от мыши.
+   Размер — в пикселях, не зависит от размера карточки. */
 .particle-glow {
     position: absolute;
     top: 0;
     left: 0;
-    width: 30%;
-    height: 60%;
+    width: 360px;
+    height: 265px;
     transform: translate(-50%, -50%);
     background: radial-gradient(
         closest-side,

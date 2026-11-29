@@ -141,11 +141,10 @@
     // лежит блок), а координаты считаем относительно самого блока. Так блик
     // продолжает ехать за мышью и за границей блока, вместо того чтобы застыть
     // срезанным у его края. Свою область можно задать через [data-glow-area].
-    // На тач-экране и при reduced-motion блик просто стоит на месте.
+    // На тач-экране блик следует за пальцем, а после отпускания встаёт в центр.
+    // При reduced-motion блик статичен.
 
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    // Стартовая точка внутри блока, пока блик не следует за мышью
+    // Стартовая точка внутри блока, пока блик не следует за курсором
     const GLOW_HOME = { x: 0.5, y: 0.5 };
 
     // Куда уводим слой, когда курсор покинул область прослушивания
@@ -170,6 +169,7 @@
         let frame = false;
         let following = false;
         let parked = false;
+        let lastType = 'mouse';
 
         const place = () => {
             // translate(-50%, -50%) центрирует слой на точке, translate3d — сама точка
@@ -198,7 +198,15 @@
             place();
         };
 
-        // Курсор ушёл из области прослушивания: уводим слой далеко за границы
+        // Тач/перо: палец убрали — блик возвращается в центр блока и остаётся
+        // видимым (статичный блик — часть оформления карточки)
+        const settle = () => {
+            if (!following) return;
+            parked = false;
+            home();
+        };
+
+        // Мышь ушла из области прослушивания: уводим слой далеко за границы
         // блока, чтобы от блика не оставалось куска в кадре. Нужен именно
         // pointerleave: при резком движении последнее pointermove приходит ещё
         // внутри блока, а следующих событий уже нет — без этого свет застывает.
@@ -210,7 +218,22 @@
             place();
         };
 
+        const onLeave = (event) => {
+            const type = (event && event.pointerType) || lastType;
+            // На тач-экранах «курсора» нет: после касания оставляем блик в центре
+            if (type !== 'mouse') {
+                settle();
+                return;
+            }
+            park();
+        };
+
+        const onRelease = (event) => {
+            if (event.pointerType && event.pointerType !== 'mouse') settle();
+        };
+
         const onMove = (event) => {
+            if (event.pointerType) lastType = event.pointerType;
             parked = false;
             nextX = event.clientX;
             nextY = event.clientY;
@@ -244,10 +267,14 @@
 
                 if (on) {
                     area.addEventListener('pointermove', onMove, { passive: true });
-                    area.addEventListener('pointerleave', park);
+                    area.addEventListener('pointerleave', onLeave);
+                    area.addEventListener('pointerup', onRelease);
+                    area.addEventListener('pointercancel', onRelease);
                 } else {
                     area.removeEventListener('pointermove', onMove);
-                    area.removeEventListener('pointerleave', park);
+                    area.removeEventListener('pointerleave', onLeave);
+                    area.removeEventListener('pointerup', onRelease);
+                    area.removeEventListener('pointercancel', onRelease);
                     parked = false;
                     home();
                 }
@@ -263,7 +290,9 @@
         .filter(Boolean);
 
     const syncGlow = () => {
-        const follow = finePointer.matches && !reduceMotion.matches;
+        // Следим за курсором всегда, включая тач-экраны: там pointermove
+        // приходит, пока палец на экране; после отпускания блик встаёт в центр
+        const follow = !reduceMotion.matches;
 
         glows.forEach((glow) => {
             glow.element.classList.add('is-on');
@@ -340,7 +369,6 @@
         if (event.matches) revealAll();
         syncGlow();
     });
-    finePointer.addEventListener('change', syncGlow);
 
     // ===========================
     // ГОД В ФУТЕРЕ
