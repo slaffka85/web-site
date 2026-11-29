@@ -1075,7 +1075,9 @@ section[id] {
     .hero-layout {
         grid-template-columns: 1fr;
         width: min(1180px, calc(100% - 3rem));
-        padding: 7.25rem 0 3rem;
+        /* Снизу больше воздуха: в этой зоне живёт индикатор прокрутки
+           (bottom 2rem + высота 40px), иначе он заходит на коллаж */
+        padding: 7.25rem 0 5.25rem;
         gap: 2rem;
     }
 
