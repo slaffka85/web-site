@@ -30,10 +30,10 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 
     <!-- Cache-busting: поднимайте ?v= при правках css/js -->
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=12">
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
@@ -79,7 +79,7 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-background"></div>
-        <div class="hero-content">
+        <div class="hero-layout">
             <div class="hero-text fade-in">
                 <h1 class="hero-title">
                     <span class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</span>
@@ -93,6 +93,26 @@
                     <a href="#contact" class="btn btn-secondary" data-i18n="hero.getInTouch">Get in Touch</a>
                 </div>
             </div>
+            <div class="hero-collage">
+                <picture class="hero-shot hero-shot-a">
+                    <source type="image/webp" srcset="surfing-640.webp?v=2 640w, surfing-1024.webp?v=2 1024w"
+                        sizes="(max-width: 900px) 48vw, 380px">
+                    <img src="surfing.jpg?v=2" alt="Surfer riding a wave" data-i18n-alt="hobbies.surfing.alt" width="1024"
+                        height="852" decoding="async">
+                </picture>
+                <picture class="hero-shot hero-shot-b">
+                    <source type="image/webp" srcset="snowboarding-640.webp 640w, snowboarding-1024.webp 1024w"
+                        sizes="(max-width: 900px) 28vw, 240px">
+                    <img src="snowboarding.jpg" alt="Snowboarder carving through powder"
+                        data-i18n-alt="hobbies.snowboarding.alt" width="1024" height="1024" decoding="async">
+                </picture>
+                <picture class="hero-shot hero-shot-c">
+                    <source type="image/webp" srcset="travel-640.webp 640w, travel-1024.webp 1024w"
+                        sizes="(max-width: 900px) 28vw, 260px">
+                    <img src="travel.jpg" alt="Mountain landscape at sunset" data-i18n-alt="hobbies.travel.alt"
+                        width="1024" height="1024" decoding="async">
+                </picture>
+            </div>
         </div>
         <div class="scroll-indicator">
             <span></span>
@@ -102,9 +122,12 @@
     <!-- About Section -->
     <section class="section about" id="about">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up" data-i18n="about.title">About Me</h2>
-            <div class="about-content" data-aos="fade-up" data-aos-delay="100">
-                <div class="about-text">
+            <header class="section-head" data-aos="fade-up">
+                <p class="kicker" data-i18n="about.kicker">01 · Profile</p>
+                <h2 class="section-title" data-i18n="about.title">About Me</h2>
+            </header>
+            <div class="about-layout">
+                <div class="about-text" data-aos="fade-up" data-aos-delay="80">
                     <p data-i18n-html="about.p1">As a <strong>Senior Java Developer</strong>, I specialize in building
                         scalable, high-performance enterprise applications. With years of experience in the Java
                         ecosystem, I bring technical excellence and architectural insight to every project.</p>
@@ -114,6 +137,20 @@
                     <p data-i18n-html="about.p3">I believe in clean code, continuous learning, and the thrill of solving
                         complex problems. My approach combines technical precision with creative problem-solving.</p>
                 </div>
+                <ul class="fact-list" data-aos="fade-up" data-aos-delay="140">
+                    <li>
+                        <span class="fact-label" data-i18n="about.factWork">Work</span>
+                        <span data-i18n="about.factWorkValue">Enterprise Java, Spring, system design</span>
+                    </li>
+                    <li>
+                        <span class="fact-label" data-i18n="about.factOff">Off the clock</span>
+                        <span data-i18n="about.factOffValue">Surf, snowboard, travel</span>
+                    </li>
+                    <li>
+                        <span class="fact-label" data-i18n="about.factLive">In production</span>
+                        <a class="fact-link" href="#projects">ababawa</a>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
@@ -121,7 +158,10 @@
     <!-- Skills Section -->
     <section class="section skills" id="skills">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up" data-i18n="skills.title">Technical Expertise</h2>
+            <header class="section-head" data-aos="fade-up">
+                <p class="kicker" data-i18n="skills.kicker">02 · Stack</p>
+                <h2 class="section-title" data-i18n="skills.title">Technical Expertise</h2>
+            </header>
             <div class="skills-grid">
                 <div class="skill-card" data-aos="fade-up" data-aos-delay="0">
                     <div class="skill-icon">
@@ -196,8 +236,11 @@
     <!-- Projects Section -->
     <section class="section projects" id="projects">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up" data-i18n="projects.title">Projects</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="50" data-i18n="projects.subtitle">Side projects where I own the whole stack — from schema and API to the interface</p>
+            <header class="section-head" data-aos="fade-up">
+                <p class="kicker" data-i18n="projects.kicker">03 · Selected work</p>
+                <h2 class="section-title" data-i18n="projects.title">Projects</h2>
+                <p class="section-subtitle" data-i18n="projects.subtitle">Side projects where I own the whole stack — from schema and API to the interface</p>
+            </header>
 
             <article class="project-card" data-aos="fade-up" data-aos-delay="100">
                 <a class="project-media" href="https://ababawa.tssv85.com/" target="_blank" rel="noopener noreferrer"
@@ -235,18 +278,21 @@
     <!-- Hobbies Section -->
     <section class="section hobbies" id="hobbies">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up" data-i18n="hobbies.title">Beyond Code</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="50" data-i18n="hobbies.subtitle">When I'm
+            <header class="section-head" data-aos="fade-up">
+                <p class="kicker" data-i18n="hobbies.kicker">04 · Outside</p>
+                <h2 class="section-title" data-i18n="hobbies.title">Beyond Code</h2>
+                <p class="section-subtitle" data-i18n="hobbies.subtitle">When I'm
                 not building software, I'm seeking adventure</p>
+            </header>
 
             <div class="hobbies-grid">
                 <div class="hobby-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="hobby-image">
                         <picture>
                             <source type="image/webp"
-                                srcset="surfing-640.webp 640w, surfing-1024.webp 1024w"
+                                srcset="surfing-640.webp?v=2 640w, surfing-1024.webp?v=2 1024w"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px">
-                            <img src="surfing.jpg" alt="Surfer riding a wave" data-i18n-alt="hobbies.surfing.alt" width="1024" height="1024"
+                            <img src="surfing.jpg?v=2" alt="Surfer riding a wave" data-i18n-alt="hobbies.surfing.alt" width="1024" height="852"
                                 loading="lazy" decoding="async">
                         </picture>
                         <div class="hobby-overlay">
@@ -293,12 +339,21 @@
     <!-- Contact Section -->
     <section class="section contact" id="contact">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up" data-i18n="contact.title">Let's Connect</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="50" data-i18n="contact.subtitle">Whether
+            <header class="section-head" data-aos="fade-up">
+                <p class="kicker" data-i18n="contact.kicker">05 · Contact</p>
+                <h2 class="section-title" data-i18n="contact.title">Let's Connect</h2>
+                <p class="section-subtitle" data-i18n="contact.subtitle">Whether
                 it's about a project, collaboration, or just to chat about Java and extreme sports</p>
+            </header>
 
-            <div class="contact-content">
-                <div class="contact-links">
+            <div class="contact-layout">
+                <a href="mailto:tssv85@gmail.com" class="contact-primary" data-aos="fade-up">
+                    <span class="kicker" data-i18n="contact.emailLabel">Email</span>
+                    <span class="contact-primary-address">tssv85@gmail.com</span>
+                    <span class="contact-primary-hint" data-i18n="contact.emailHint">The direct way to reach me</span>
+                </a>
+                <div class="contact-links" data-aos="fade-up" data-aos-delay="80">
+                    <p class="kicker" data-i18n="contact.elsewhere">Elsewhere</p>
                 <a href="https://github.com/slaffka85" class="contact-link" target="_blank" rel="noopener noreferrer">
                     <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -332,13 +387,6 @@
                     </svg>
                     <span>Telegram @Slaffka85</span>
                 </a>
-                <a href="mailto:tssv85@gmail.com" class="contact-link">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                    <span>tssv85@gmail.com</span>
-                </a>
                 <a href="https://vk.com/id4495759" class="contact-link" target="_blank" rel="noopener noreferrer">
                     <svg aria-hidden="true" width="23.98px" height="23.98px" viewBox="0 0 23.98 23.98" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
@@ -356,13 +404,16 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
+        <div class="container footer-inner">
             <p>&copy; <span id="year">2026</span> tssv85. <span data-i18n="footer">Built with passion and precision.</span></p>
+            <a class="footer-mail" href="mailto:tssv85@gmail.com">tssv85@gmail.com</a>
         </div>
     </footer>
 
-    <script src="i18n.js?v=1"></script>
-    <script src="script.js?v=6"></script>
+    <script src="i18n.js?v=2"></script>
+    <script src="script.js?v=8"></script>
+
+
 </body>
 
 </html>

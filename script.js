@@ -9,7 +9,6 @@
     'use strict';
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const finePointer = window.matchMedia('(pointer: fine)');
     const desktopQuery = window.matchMedia('(min-width: 641px)');
 
     const nav = document.getElementById('nav');
@@ -192,93 +191,6 @@
     });
 
     // ===========================
-    // КУРСОРНЫЙ ТРЕЙЛ (только desktop, с остановкой в простое)
-    // ===========================
-
-    const initCursorTrail = () => {
-        if (!finePointer.matches || reduceMotion.matches || window.innerWidth <= 1024) return;
-
-        const dots = [];
-        const mouse = { x: 0, y: 0 };
-        let rafId = null;
-        let idleTimer = null;
-        let active = false;
-
-        for (let i = 0; i < 3; i++) {
-            const dot = document.createElement('div');
-            dot.className = 'cursor-dot';
-            dot.setAttribute('aria-hidden', 'true');
-            dot.style.cssText = `
-                position: fixed;
-                width: 8px;
-                height: 8px;
-                background: rgba(255, 255, 255, ${0.3 - i * 0.1});
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 9999;
-                opacity: 0;
-            `;
-            document.body.appendChild(dot);
-            dots.push({ element: dot, x: 0, y: 0 });
-        }
-
-        const stop = () => {
-            active = false;
-            if (rafId !== null) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-            }
-        };
-
-        const tick = () => {
-            let x = mouse.x;
-            let y = mouse.y;
-
-            dots.forEach((dot, index) => {
-                dot.x += (x - dot.x) * (0.3 - index * 0.05);
-                dot.y += (y - dot.y) * (0.3 - index * 0.05);
-                dot.element.style.left = `${dot.x}px`;
-                dot.element.style.top = `${dot.y}px`;
-                x = dot.x;
-                y = dot.y;
-            });
-
-            rafId = requestAnimationFrame(tick);
-        };
-
-        const start = () => {
-            if (active) return;
-            active = true;
-            rafId = requestAnimationFrame(tick);
-        };
-
-        const onMouseMove = (event) => {
-            mouse.x = event.clientX;
-            mouse.y = event.clientY;
-
-            dots.forEach((dot, index) => {
-                // Первый кадр — сразу у курсора, без «улёта» из угла экрана
-                if (dot.x === 0 && dot.y === 0) {
-                    dot.x = mouse.x;
-                    dot.y = mouse.y;
-                }
-                dot.element.style.opacity = `${1 - index * 0.15}`;
-            });
-
-            start();
-
-            clearTimeout(idleTimer);
-            idleTimer = setTimeout(stop, 700);
-        };
-
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseleave', () => dots.forEach((dot) => (dot.element.style.opacity = '0')));
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) stop();
-        });
-    };
-
-    // ===========================
     // ГОД В ФУТЕРЕ
     // ===========================
 
@@ -292,7 +204,6 @@
     // ===========================
 
     initReveal();
-    initCursorTrail();
     setActiveLink();
     onScroll();
 })();
