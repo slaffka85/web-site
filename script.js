@@ -232,11 +232,11 @@
             if (event.pointerType && event.pointerType !== 'mouse') settle();
         };
 
-        const onMove = (event) => {
-            if (event.pointerType) lastType = event.pointerType;
+        // Поставить блик под указателем (общий путь для мыши, пера и пальца)
+        const track = (clientX, clientY) => {
             parked = false;
-            nextX = event.clientX;
-            nextY = event.clientY;
+            nextX = clientX;
+            nextY = clientY;
 
             // Не больше одного обновления на кадр: и rect читаем один раз,
             // и transform пишем один раз (событий по секции много)
@@ -248,6 +248,35 @@
                 if (parked) return;
                 apply();
             });
+        };
+
+        const onMove = (event) => {
+            if (event.pointerType) lastType = event.pointerType;
+            track(event.clientX, event.clientY);
+        };
+
+        // Скролл пальцем: браузер забирает жест себе и присылает pointercancel,
+        // после которого событий указателя по этому касанию больше нет.
+        // touchmove при этом продолжает приходить — по нему и ведём блик,
+        // чтобы он оставался приклеенным к пальцу во время прокрутки.
+        const onTouchMove = (event) => {
+            const touch = event.touches && event.touches[0];
+            if (!touch) return;
+            lastType = 'touch';
+            track(touch.clientX, touch.clientY);
+        };
+
+        // Палец отпустили (в том числе после скролла) — блик в центр блока
+        const onTouchEnd = (event) => {
+            if (event.touches && event.touches.length) return;
+            settle();
+        };
+
+        const onPointerCancel = (event) => {
+            // На тач-экране жест продолжается: блик доведёт touchmove,
+            // а в центр он встанет на touchend
+            if (event.pointerType === 'touch') return;
+            settle();
         };
 
         const glow = {
@@ -269,12 +298,18 @@
                     area.addEventListener('pointermove', onMove, { passive: true });
                     area.addEventListener('pointerleave', onLeave);
                     area.addEventListener('pointerup', onRelease);
-                    area.addEventListener('pointercancel', onRelease);
+                    area.addEventListener('pointercancel', onPointerCancel);
+                    area.addEventListener('touchmove', onTouchMove, { passive: true });
+                    area.addEventListener('touchend', onTouchEnd);
+                    area.addEventListener('touchcancel', onTouchEnd);
                 } else {
                     area.removeEventListener('pointermove', onMove);
                     area.removeEventListener('pointerleave', onLeave);
                     area.removeEventListener('pointerup', onRelease);
-                    area.removeEventListener('pointercancel', onRelease);
+                    area.removeEventListener('pointercancel', onPointerCancel);
+                    area.removeEventListener('touchmove', onTouchMove);
+                    area.removeEventListener('touchend', onTouchEnd);
+                    area.removeEventListener('touchcancel', onTouchEnd);
                     parked = false;
                     home();
                 }
