@@ -9,7 +9,6 @@
     'use strict';
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const finePointer = window.matchMedia('(pointer: fine)');
     const desktopQuery = window.matchMedia('(min-width: 641px)');
 
     const nav = document.getElementById('nav');
@@ -130,6 +129,148 @@
         heroBackground.style.transform = `translateY(${y * 0.5}px)`;
     };
 
+    // ===========================
+    // БЛИК ЗА КУРСОРОМ (БЕЗ ЗАДЕРЖКИ)
+    // ===========================
+    // Слой двигаем через transform на ближайшем кадре: ни CSS-transition,
+    // ни перерисовки градиента, поэтому блик оказывается ровно под курсором.
+    // Подключается к любому блоку с position: relative:
+    //   <div class="particle-glow" data-glow aria-hidden="true"></div>
+    //
+    // Курсор слушаем на более широкой области (по умолчанию — секция, в которой
+    // лежит блок), а координаты считаем относительно самого блока. Так блик
+    // продолжает ехать за мышью и за границей блока, вместо того чтобы застыть
+    // срезанным у его края. Свою область можно задать через [data-glow-area].
+    // На тач-экране и при reduced-motion блик просто стоит на месте.
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    // Стартовая точка внутри блока, пока блик не следует за мышью
+    const GLOW_HOME = { x: 0.5, y: 0.5 };
+
+    // Куда уводим слой, когда курсор покинул область прослушивания
+    const GLOW_PARK = 10000;
+
+    const makeGlow = (element) => {
+        // Система координат слоя — ближайший позиционированный предок
+        const origin = element.offsetParent || element.parentElement;
+        if (!origin) return null;
+
+        // Зона, на которой слушаем курсор: шире, чем сам блок
+        const area =
+            element.closest('[data-glow-area]') ||
+            element.closest('section') ||
+            origin.parentElement ||
+            origin;
+
+        let x = 0;
+        let y = 0;
+        let nextX = 0;
+        let nextY = 0;
+        let frame = false;
+        let following = false;
+        let parked = false;
+
+        const place = () => {
+            // translate(-50%, -50%) центрирует слой на точке, translate3d — сама точка
+            element.style.transform =
+                `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        };
+
+        const home = () => {
+            const rect = origin.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+
+            x = rect.width * GLOW_HOME.x;
+            y = rect.height * GLOW_HOME.y;
+            place();
+        };
+
+        // Позиция по последнему известному положению курсора
+        const apply = () => {
+            const rect = origin.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+
+            // Без клампа по границам: за пределами блока свет просто уезжает
+            // вместе с курсором (и его срезает overflow карточки)
+            x = nextX - rect.left;
+            y = nextY - rect.top;
+            place();
+        };
+
+        // Курсор ушёл из области прослушивания: уводим слой далеко за границы
+        // блока, чтобы от блика не оставалось куска в кадре. Нужен именно
+        // pointerleave: при резком движении последнее pointermove приходит ещё
+        // внутри блока, а следующих событий уже нет — без этого свет застывает.
+        const park = () => {
+            if (!following) return;
+            parked = true;
+            x = -GLOW_PARK;
+            y = -GLOW_PARK;
+            place();
+        };
+
+        const onMove = (event) => {
+            parked = false;
+            nextX = event.clientX;
+            nextY = event.clientY;
+
+            // Не больше одного обновления на кадр: и rect читаем один раз,
+            // и transform пишем один раз (событий по секции много)
+            if (frame) return;
+            frame = true;
+            requestAnimationFrame(() => {
+                frame = false;
+                // Пока ждали кадр, курсор мог уйти — тогда парковка уже выставлена
+                if (parked) return;
+                apply();
+            });
+        };
+
+        const glow = {
+            element,
+            origin,
+            area,
+            isFollowing: () => following,
+            home,
+            // Пересчитать по последнему курсору (например, после скролла)
+            refresh() {
+                if (!following || parked) return;
+                apply();
+            },
+            setFollow(on) {
+                if (on === following) return;
+                following = on;
+
+                if (on) {
+                    area.addEventListener('pointermove', onMove, { passive: true });
+                    area.addEventListener('pointerleave', park);
+                } else {
+                    area.removeEventListener('pointermove', onMove);
+                    area.removeEventListener('pointerleave', park);
+                    parked = false;
+                    home();
+                }
+            }
+        };
+
+        home();
+        return glow;
+    };
+
+    const glows = Array.from(document.querySelectorAll('[data-glow]'))
+        .map(makeGlow)
+        .filter(Boolean);
+
+    const syncGlow = () => {
+        const follow = finePointer.matches && !reduceMotion.matches;
+
+        glows.forEach((glow) => {
+            glow.element.classList.add('is-on');
+            glow.setFollow(follow);
+        });
+    };
+
     const onScrollFrame = () => {
         ticking = false;
 
@@ -139,6 +280,9 @@
 
         setActiveLink();
         updateParallax();
+
+        // Блок уехал под курсором — блик должен остаться под ним, а не под страницей
+        glows.forEach((glow) => glow.refresh());
     };
 
     const onScroll = () => {
@@ -148,7 +292,12 @@
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', () => {
+        onScroll();
+        glows.forEach((glow) => {
+            if (!glow.isFollowing()) glow.home();
+        });
+    });
 
     // ===========================
     // ПОЯВЛЕНИЕ СЕКЦИЙ (AOS)
@@ -189,94 +338,9 @@
 
     reduceMotion.addEventListener('change', (event) => {
         if (event.matches) revealAll();
+        syncGlow();
     });
-
-    // ===========================
-    // КУРСОРНЫЙ ТРЕЙЛ (только desktop, с остановкой в простое)
-    // ===========================
-
-    const initCursorTrail = () => {
-        if (!finePointer.matches || reduceMotion.matches || window.innerWidth <= 1024) return;
-
-        const dots = [];
-        const mouse = { x: 0, y: 0 };
-        let rafId = null;
-        let idleTimer = null;
-        let active = false;
-
-        for (let i = 0; i < 3; i++) {
-            const dot = document.createElement('div');
-            dot.className = 'cursor-dot';
-            dot.setAttribute('aria-hidden', 'true');
-            dot.style.cssText = `
-                position: fixed;
-                width: 8px;
-                height: 8px;
-                background: rgba(255, 255, 255, ${0.3 - i * 0.1});
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 9999;
-                opacity: 0;
-            `;
-            document.body.appendChild(dot);
-            dots.push({ element: dot, x: 0, y: 0 });
-        }
-
-        const stop = () => {
-            active = false;
-            if (rafId !== null) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-            }
-        };
-
-        const tick = () => {
-            let x = mouse.x;
-            let y = mouse.y;
-
-            dots.forEach((dot, index) => {
-                dot.x += (x - dot.x) * (0.3 - index * 0.05);
-                dot.y += (y - dot.y) * (0.3 - index * 0.05);
-                dot.element.style.left = `${dot.x}px`;
-                dot.element.style.top = `${dot.y}px`;
-                x = dot.x;
-                y = dot.y;
-            });
-
-            rafId = requestAnimationFrame(tick);
-        };
-
-        const start = () => {
-            if (active) return;
-            active = true;
-            rafId = requestAnimationFrame(tick);
-        };
-
-        const onMouseMove = (event) => {
-            mouse.x = event.clientX;
-            mouse.y = event.clientY;
-
-            dots.forEach((dot, index) => {
-                // Первый кадр — сразу у курсора, без «улёта» из угла экрана
-                if (dot.x === 0 && dot.y === 0) {
-                    dot.x = mouse.x;
-                    dot.y = mouse.y;
-                }
-                dot.element.style.opacity = `${1 - index * 0.15}`;
-            });
-
-            start();
-
-            clearTimeout(idleTimer);
-            idleTimer = setTimeout(stop, 700);
-        };
-
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseleave', () => dots.forEach((dot) => (dot.element.style.opacity = '0')));
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) stop();
-        });
-    };
+    finePointer.addEventListener('change', syncGlow);
 
     // ===========================
     // ГОД В ФУТЕРЕ
@@ -292,7 +356,7 @@
     // ===========================
 
     initReveal();
-    initCursorTrail();
     setActiveLink();
+    syncGlow();
     onScroll();
 })();

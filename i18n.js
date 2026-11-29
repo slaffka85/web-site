@@ -45,12 +45,19 @@
                 getInTouch: 'Get in Touch'
             },
             about: {
+                kicker: '01 · Profile',
                 title: 'About Me',
+                factWork: 'Work',
+                factWorkValue: 'Enterprise Java, Spring, system design',
+                factOff: 'Off the clock',
+                factOffValue: 'Surf, snowboard, travel',
+                factLive: 'In production',
                 p1: 'As a <strong>Senior Java Developer</strong>, I specialize in building scalable, high-performance enterprise applications. With years of experience in the Java ecosystem, I bring technical excellence and architectural insight to every project.',
                 p2: 'Beyond code, I\'m driven by a passion for adventure. Whether I\'m riding waves on my surfboard or carving through fresh snow on a mountain, I embrace challenges and push boundaries — in both my professional and personal life.',
                 p3: 'I believe in clean code, continuous learning, and the thrill of solving complex problems. My approach combines technical precision with creative problem-solving.'
             },
             skills: {
+                kicker: '02 · Stack',
                 title: 'Technical Expertise',
                 core: { title: 'Core Java', text: 'Advanced Java development, multithreading, concurrent programming, and JVM optimization' },
                 spring: { title: 'Spring Framework', text: 'Spring Boot, Spring Security, microservices architecture' },
@@ -60,6 +67,7 @@
                 quality: { title: 'Quality & Testing', text: 'JUnit, Mockito, integration testing, test-driven development' }
             },
             projects: {
+                kicker: '03 · Selected work',
                 title: 'Projects',
                 subtitle: 'Side projects where I own the whole stack — from schema and API to the interface',
                 eyebrow: 'Full-stack · In production',
@@ -72,6 +80,7 @@
                 openDemo: 'Open the ababawa live demo'
             },
             hobbies: {
+                kicker: '04 · Outside',
                 title: 'Beyond Code',
                 subtitle: "When I'm not building software, I'm seeking adventure",
                 surfing: { title: 'Surfing', text: "Riding the waves, embracing the ocean's power", alt: 'Surfer riding a wave' },
@@ -79,8 +88,12 @@
                 travel: { title: 'Travel', text: 'Exploring new cultures and breathtaking landscapes', alt: 'Mountain landscape at sunset' }
             },
             contact: {
+                kicker: '05 · Contact',
                 title: "Let's Connect",
-                subtitle: "Whether it's about a project, collaboration, or just to chat about Java and extreme sports"
+                subtitle: "Whether it's about a project, collaboration, or just to chat about Java and extreme sports",
+                emailLabel: 'Email',
+                emailHint: 'The direct way to reach me',
+                elsewhere: 'Elsewhere'
             },
             footer: 'Built with passion and precision.'
         },
@@ -115,12 +128,19 @@
                 getInTouch: 'Связаться'
             },
             about: {
+                kicker: '01 · Профиль',
                 title: 'Обо мне',
+                factWork: 'Работа',
+                factWorkValue: 'Enterprise Java, Spring, проектирование систем',
+                factOff: 'Вне работы',
+                factOffValue: 'Сёрф, сноуборд, путешествия',
+                factLive: 'В продакшене',
                 p1: 'Как <strong>старший Java-разработчик</strong> я занимаюсь масштабируемыми высоконагруженными корпоративными приложениями. За годы работы в экосистеме Java я приобрёл и техническую глубину, и архитектурное чутьё, которые привношу в каждый проект.',
                 p2: 'Помимо кода меня ведёт страсть к приключениям. Сёрфинг на волнах или свежий снег на склоне — я люблю вызовы и люблю раздвигать границы: и в работе, и в жизни.',
                 p3: 'Верю в чистый код, постоянное обучение и удовольствие от сложных задач. Мой подход сочетает техническую точность и творческий поиск.'
             },
             skills: {
+                kicker: '02 · Стек',
                 title: 'Техническая экспертиза',
                 core: { title: 'Core Java', text: 'Продвинутая разработка на Java, многопоточность, конкурентное программирование, оптимизация JVM' },
                 spring: { title: 'Spring Framework', text: 'Spring Boot, Spring Security, микросервисная архитектура' },
@@ -130,6 +150,7 @@
                 quality: { title: 'Качество и тестирование', text: 'JUnit, Mockito, интеграционные тесты, TDD' }
             },
             projects: {
+                kicker: '03 · Избранное',
                 title: 'Проекты',
                 subtitle: 'Личные проекты, где весь стек мой — от схемы БД до интерфейса',
                 eyebrow: 'Full-stack · В продакшене',
@@ -142,6 +163,7 @@
                 openDemo: 'Открыть демо ababawa'
             },
             hobbies: {
+                kicker: '04 · Вне экрана',
                 title: 'Вне кода',
                 subtitle: 'Когда я не пишу софт, я ищу приключения',
                 surfing: { title: 'Сёрфинг', text: 'Ловлю волны и силу океана', alt: 'Сёрфер на волне' },
@@ -149,8 +171,12 @@
                 travel: { title: 'Путешествия', text: 'Новые культуры и захватывающие пейзажи', alt: 'Горный пейзаж на закате' }
             },
             contact: {
+                kicker: '05 · Контакт',
                 title: 'Связаться со мной',
-                subtitle: 'По поводу проекта, сотрудничества или просто поговорить о Java и экстремальном спорте'
+                subtitle: 'По поводу проекта, сотрудничества или просто поговорить о Java и экстремальном спорте',
+                emailLabel: 'Почта',
+                emailHint: 'Самый прямой способ написать',
+                elsewhere: 'Ещё'
             },
             footer: 'Сделано с вниманием к деталям.'
         },
@@ -185,12 +211,19 @@
                 getInTouch: 'Contattami'
             },
             about: {
+                kicker: '01 · Profilo',
                 title: 'Chi sono',
+                factWork: 'Lavoro',
+                factWorkValue: 'Java enterprise, Spring, system design',
+                factOff: 'Fuori orario',
+                factOffValue: 'Surf, snowboard, viaggi',
+                factLive: 'In produzione',
                 p1: 'Come <strong>Senior Java Developer</strong> mi occupo di applicazioni enterprise scalabili e ad alte prestazioni. Con anni di esperienza nell\'ecosistema Java, porto in ogni progetto rigore tecnico e visione architetturale.',
                 p2: 'Oltre al codice, mi muove la passione per l\'avventura. Che sia cavalcare le onde con la tavola da surf o tracciare curve nella neve fresca in montagna, accetto le sfide e supero i limiti — nella vita professionale e personale.',
                 p3: 'Credo nel codice pulito, nell\'apprendimento continuo e nel piacere di risolvere problemi complessi. Il mio approccio unisce precisione tecnica e creatività.'
             },
             skills: {
+                kicker: '02 · Stack',
                 title: 'Competenze tecniche',
                 core: { title: 'Core Java', text: 'Sviluppo Java avanzato, multithreading, programmazione concorrente e ottimizzazione della JVM' },
                 spring: { title: 'Spring Framework', text: 'Spring Boot, Spring Security, architettura a microservizi' },
@@ -200,6 +233,7 @@
                 quality: { title: 'Qualità e testing', text: 'JUnit, Mockito, test di integrazione, test-driven development' }
             },
             projects: {
+                kicker: '03 · Selezione',
                 title: 'Progetti',
                 subtitle: 'Progetti personali in cui seguo tutto lo stack — dallo schema del database all\'interfaccia',
                 eyebrow: 'Full-stack · In produzione',
@@ -212,6 +246,7 @@
                 openDemo: 'Apri la demo di ababawa'
             },
             hobbies: {
+                kicker: '04 · Fuori',
                 title: 'Oltre il codice',
                 subtitle: 'Quando non sviluppo software, cerco l\'avventura',
                 surfing: { title: 'Surf', text: 'Cavalcare le onde, abbracciare la forza dell\'oceano', alt: 'Surfer che cavalca un\'onda' },
@@ -219,8 +254,12 @@
                 travel: { title: 'Viaggi', text: 'Esplorare nuove culture e paesaggi mozzafiato', alt: 'Paesaggio di montagna al tramonto' }
             },
             contact: {
+                kicker: '05 · Contatto',
                 title: 'Restiamo in contatto',
-                subtitle: 'Per un progetto, una collaborazione o solo per parlare di Java e sport estremi'
+                subtitle: 'Per un progetto, una collaborazione o solo per parlare di Java e sport estremi',
+                emailLabel: 'Email',
+                emailHint: 'Il modo più diretto per scrivermi',
+                elsewhere: 'Altrove'
             },
             footer: 'Creato con passione e precisione.'
         }
