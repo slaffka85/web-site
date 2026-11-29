@@ -164,11 +164,12 @@
 
         let x = 0;
         let y = 0;
-        let nextX = 0;
-        let nextY = 0;
+        let lastClientX = 0;
+        let lastClientY = 0;
         let frame = false;
         let following = false;
         let parked = false;
+        let touchActive = false;
         let lastType = 'mouse';
 
         const place = () => {
@@ -186,15 +187,16 @@
             place();
         };
 
-        // Позиция по последнему известному положению курсора
+        // Пересчёт по последнему положению указателя — для скролла колесом/тачем
+        // по странице, когда сам указатель стоит: блок уезжает, блик остаётся под ним
         const apply = () => {
             const rect = origin.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
 
             // Без клампа по границам: за пределами блока свет просто уезжает
             // вместе с курсором (и его срезает overflow карточки)
-            x = nextX - rect.left;
-            y = nextY - rect.top;
+            x = lastClientX - rect.left;
+            y = lastClientY - rect.top;
             place();
         };
 
@@ -203,6 +205,7 @@
         const settle = () => {
             if (!following) return;
             parked = false;
+            touchActive = false;
             home();
         };
 
@@ -220,11 +223,8 @@
 
         const onLeave = (event) => {
             const type = (event && event.pointerType) || lastType;
-            // На тач-экранах «курсора» нет: после касания оставляем блик в центре
-            if (type !== 'mouse') {
-                settle();
-                return;
-            }
+            // На тач-экранах «ухода» как у мыши нет: жест закончится touchend
+            if (type !== 'mouse') return;
             park();
         };
 
@@ -232,21 +232,28 @@
             if (event.pointerType && event.pointerType !== 'mouse') settle();
         };
 
-        // Поставить блик под указателем (общий путь для мыши, пера и пальца)
+        // Поставить блик под указателем (общий путь для мыши, пера и пальца).
+        // Позицию считаем сразу в обработчике: так положение указателя и
+        // положение блока берутся из одного состояния. Если читать rect
+        // в кадре, при скролле эти два значения разъезжаются — блик дёргается.
         const track = (clientX, clientY) => {
-            parked = false;
-            nextX = clientX;
-            nextY = clientY;
+            const rect = origin.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
 
-            // Не больше одного обновления на кадр: и rect читаем один раз,
-            // и transform пишем один раз (событий по секции много)
+            parked = false;
+            lastClientX = clientX;
+            lastClientY = clientY;
+            x = clientX - rect.left;
+            y = clientY - rect.top;
+
+            // Пишем transform не чаще одного раза за кадр
             if (frame) return;
             frame = true;
             requestAnimationFrame(() => {
                 frame = false;
                 // Пока ждали кадр, курсор мог уйти — тогда парковка уже выставлена
                 if (parked) return;
-                apply();
+                place();
             });
         };
 
@@ -263,6 +270,7 @@
             const touch = event.touches && event.touches[0];
             if (!touch) return;
             lastType = 'touch';
+            touchActive = true;
             track(touch.clientX, touch.clientY);
         };
 
@@ -285,9 +293,11 @@
             area,
             isFollowing: () => following,
             home,
-            // Пересчитать по последнему курсору (например, после скролла)
+            // Пересчитать по последнему положению указателя (скролл колесом/тачем).
+            // Пока идёт касание, позицию ведёт только touchmove: два источника
+            // с разными «часами» в одном кадре дают дёрганье
             refresh() {
-                if (!following || parked) return;
+                if (!following || parked || touchActive) return;
                 apply();
             },
             setFollow(on) {
