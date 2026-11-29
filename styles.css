@@ -1099,8 +1099,8 @@ section[id] {
         bottom: auto;
     }
 
-    .scroll-indicator {
-        display: none;
+    .scroll-indicator span {
+        height: 40px;
     }
 
     .about-layout,
