@@ -76,6 +76,8 @@
                     'One-to-one and group chats with presence, typing indicators and WebRTC calls. A single REST/WebSocket contract is served by the Java backend, the React web client and a native Android app — with JWT auth, rate limiting and FCM push.',
                 live: 'Live demo',
                 source: 'Source on GitHub',
+                apk: 'Download APK',
+                apkAria: 'Download the Ababawa Android APK',
                 previewAlt: 'ababawa messenger sign-in screen',
                 openDemo: 'Open the ababawa live demo'
             },
@@ -159,6 +161,8 @@
                     'Личные и групповые чаты с presence, индикатором набора и видеозвонками по WebRTC. Один контракт REST/WebSocket обслуживают Java-бэкенд, React-клиент и нативное Android-приложение — с JWT-авторизацией, rate limiting и push через FCM.',
                 live: 'Демо',
                 source: 'Исходники на GitHub',
+                apk: 'Скачать APK',
+                apkAria: 'Скачать APK Ababawa для Android',
                 previewAlt: 'Экран входа в мессенджер ababawa',
                 openDemo: 'Открыть демо ababawa'
             },
@@ -242,6 +246,8 @@
                     'Chat uno-a-uno e di gruppo con presence, indicatore di digitazione e chiamate WebRTC. Un unico contratto REST/WebSocket è servito dal backend Java, dal client web React e dall\'app Android nativa — con autenticazione JWT, rate limiting e push FCM.',
                 live: 'Demo live',
                 source: 'Sorgenti su GitHub',
+                apk: 'Scarica APK',
+                apkAria: 'Scarica l\'APK Android di Ababawa',
                 previewAlt: 'Schermata di accesso di ababawa',
                 openDemo: 'Apri la demo di ababawa'
             },

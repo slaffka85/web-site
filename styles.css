@@ -448,11 +448,13 @@ button:focus-visible {
 .btn-primary {
     background-color: var(--color-text-primary);
     color: var(--color-bg-dark);
+    border: 1px solid var(--color-text-primary);
 }
 
 .btn-primary:hover {
     background-color: #e6e6e6;
     color: var(--color-bg-dark);
+    border-color: #e6e6e6;
     transform: translateY(-2px);
     box-shadow: 0 10px 30px rgba(255, 255, 255, 0.08);
 }
@@ -803,13 +805,34 @@ section[id] {
 .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    width: 100%;
     margin-top: auto;
+}
+
+.project-links .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-sm {
     padding: 0.7rem 1.5rem;
     font-size: 0.95rem;
+}
+
+.project-links .btn-sm {
+    padding: 0.7rem 1.15rem;
+}
+
+.btn-apk {
+    gap: 0.5rem;
+}
+
+.btn-apk svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
 }
 
 /* ===========================
@@ -1114,7 +1137,21 @@ section[id] {
     .skills-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
 
+/* Двухколоночная карточка узкая: три кнопки не встают в ряд — складываем их столбиком */
+@media (max-width: 1100px) and (min-width: 901px) {
+    .project-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .project-links .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 900px) {
     .project-card {
         grid-template-columns: 1fr;
     }
@@ -1125,6 +1162,10 @@ section[id] {
 
     .project-body {
         padding: 1.75rem;
+    }
+
+    .project-links .btn-sm {
+        padding: 0.7rem 1.25rem;
     }
 
     .nav-actions {
@@ -1283,8 +1324,14 @@ section[id] {
         width: 100%;
     }
 
+    .project-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .project-links .btn {
-        width: auto;
+        width: 100%;
+        text-align: center;
     }
 
     .hero-collage {
